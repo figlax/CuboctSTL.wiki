@@ -17,20 +17,20 @@ The code allows you to generate stl meshes for cuboct lattices. Most functions g
 
 ## Example: 
 
-def main():
-    pitch = 30
-    strut_width = 2
-    chamfer_factor = 2.75
-    x=3
-    y=3
-    z=3
+    def main():
+        pitch = 30
+        strut_width = 2
+        chamfer_factor = 2.75
+        x=3
+        y=3
+        z=3
 
-    lattice = make_lattice(strut_width, chamfer_factor, pitch, x, y, z)
-    lattice.save('test_lattice.stl')
+        lattice = make_lattice(strut_width, chamfer_factor, pitch, x, y, z)
+        lattice.save('test_lattice.stl')
     
-    template = create_test_template()
-    capmesh = cap(strut_width, chamfer_factor)
-    structure = lattice_codedstructure(one_voxel, capmesh, pitch, template)
-    structure.save('coded_structure_test.stl')
+        template = create_test_template()
+        capmesh = cap(strut_width, chamfer_factor)
+        structure = lattice_codedstructure(one_voxel, capmesh, pitch, template)
+        structure.save('coded_structure_test.stl')
 
-    preview_mesh(one_voxel, new_voxel, structure) #This renders a 3D plot of the geometry
+        preview_mesh(one_voxel, new_voxel, structure) #This renders a 3D plot of the geometry
