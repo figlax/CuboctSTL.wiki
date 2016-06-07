@@ -6,7 +6,7 @@ The code allows you to generate stl meshes for cuboct lattices. Most functions g
 
 # The main functions: 
 
-**make_lattice **creates a rectangular prism of cuboct. 
+**make_lattice ** creates a rectangular prism of cuboct. 
 
 **lattice_codedstructure** creates a cuboct structure based on a given template. The template is a three-dimensional numpy array where the first dimension represents x, the second y, and the third z in three-dimensional space. At a given x, y, z location (or array entry), the entry of a 1 represents a voxel placement, a 0 represents no voxel. 
 
