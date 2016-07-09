@@ -1,5 +1,3 @@
-#Hybrid Coded Structures: Example
-
 This example explores the use of the hybrid_codedstructure function. It allows the creation of a hybrid lattice structure, constructed from an arbitrary number of voxel types, each with uniquely definable capping procedures (capping in this context means closing the open ends of edge voxels so that a water-tight, closed stl geometry is produced). 
 
 There are 4 general steps to using this code: 
