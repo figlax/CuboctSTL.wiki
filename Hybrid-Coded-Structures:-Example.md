@@ -9,7 +9,7 @@ There are 4 general steps to using this code:
 
 3. Generate the capping geometries and rules for each voxel type
 
-4. Generating the final structure stl (using hybrid_codedstructure(...)) 
+4. Generating the final structure stl (using hybrid_codedstructure(template, pitch, voxel_meshes, voxel_cap_geos, closed=True)) 
 
 
 ### The Template
@@ -36,7 +36,7 @@ In the main code:
 
 ### Generating Voxel Types
 You will need to generate the different types of open voxel geometry meshes that you will use in your structure.
->Tip: All voxels need to have the same pitch. Additionally, it is prudent to ensure that all voxels can interface with each other, else the generated stl will be open and not suitable for 3D printing.<
+>Tip: All voxels need to have the same pitch. Additionally, it is prudent to ensure that all voxels can interface with each other, else the generated stl will be open and not suitable for 3D printing.
 
 CuboctSTL can generate cuboct voxels with a given strut_width, chamfer_factor, and pitch. hybrid_voxel() can generate a cuboct voxel with a reduced strut width that can interface with a cuboct voxel with a given maximum strut width. half_voxel() can generate the mesh geometry of a half-voxel (that includes the complete mid-plane struts and nodes). In this example, we will use all three. Note that each is generating a numpy-stl mesh object. 
 
@@ -55,6 +55,7 @@ The parameter that controls the capping is voxel_cap_goes. There are two ways to
 1. If all voxels have the same cap geometry, and that cap geometry applies to all sides of the voxel (top, bottom, left, right, front, back), then only a single mesh object needs to be entered. 
 > Tip: Always enter the mesh object geometry for the BOTTOM cap. 
 2. If the voxels don't have the same cap geometry, you must enter a list of cap geometries. If a voxel has different cap geometries for different sides, enter a (sub) list of the mesh geometry for each side the voxel of the form [top_cap, bottom_cap, right_cap, left_cap, back_cap, front_cap]. An entry of 0 in this list will result in no capping geometry being applied to that side of that type of voxel. 
+> Tip: Be aware that the code will ONLY cap a voxel side if it detects that no other voxel is adjacent. This could potentially create problems if you have a closed-voxel geometry on the interior of a structure, next to another voxel that would normally need capping (if it were on an edge). 
 
 Example code: 
     # Make a cuboct cap (bottom cap) 
@@ -78,11 +79,11 @@ Example code:
 
 ### Generating the Final STL
 Finally, we can now run the hybrid_codedstructure() function to generate the mesh of our hybrid structure
-    hybrid_structure = hybrid_codedstructure(template, pitch, [one_voxel, two_voxel, three_voxel],
-        [capmesh, capmesh, default_caps])
-    hybrid_structure.save('hybrid_structure_test.stl')
-    preview_mesh(hybrid_structure)
-
+       hybrid_structure = hybrid_codedstructure(template, pitch, [one_voxel, two_voxel, three_voxel],
+           [capmesh, capmesh, default_caps])
+       hybrid_structure.save('hybrid_structure_test.stl')
+       preview_mesh(hybrid_structure)
+   
 Notice that the order of the voxel types and their capping geometries must agree. Preview will allow you to view your structure, and the save function will save the stl in the current directory. 
 
 ### Full Example Code
