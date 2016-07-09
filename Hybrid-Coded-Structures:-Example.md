@@ -3,6 +3,7 @@
 This example explores the use of the hybrid_codedstructure function. It allows the creation of a hybrid lattice structure, constructed from an arbitrary number of voxel types, each with uniquely definable capping procedures (capping in this context means closing the open ends of edge voxels so that a water-tight, closed stl geometry is produced). 
 
 There are 4 general steps to using this code: 
+
 1. Generate the template for your structure
 
 2. Generate the geometries for each voxel type in your structure
@@ -53,8 +54,10 @@ Closing the hybrid lattice geometry is likely the most complicated process of ge
 
 The parameter that controls the capping is voxel_cap_goes. There are two ways to use it: 
 1. If all voxels have the same cap geometry, and that cap geometry applies to all sides of the voxel (top, bottom, left, right, front, back), then only a single mesh object needs to be entered. 
-> Tip: Always enter the mesh object geometry for the BOTTOM cap. 
+> Tip: Always enter the mesh object geometry for the BOTTOM cap.
+ 
 2. If the voxels don't have the same cap geometry, you must enter a list of cap geometries. If a voxel has different cap geometries for different sides, enter a (sub) list of the mesh geometry for each side the voxel of the form [top_cap, bottom_cap, right_cap, left_cap, back_cap, front_cap]. An entry of 0 in this list will result in no capping geometry being applied to that side of that type of voxel. 
+
 > Tip: Be aware that the code will ONLY cap a voxel side if it detects that no other voxel is adjacent. This could potentially create problems if you have a closed-voxel geometry on the interior of a structure, next to another voxel that would normally need capping (if it were on an edge). 
 
 Example code: 
@@ -78,7 +81,8 @@ Example code:
     default_caps = [0, cap_geo_bottom, cap_geo_right, cap_geo_left, cap_geo_back, cap_geo_front]
 
 ### Generating the Final STL
-Finally, we can now run the hybrid_codedstructure() function to generate the mesh of our hybrid structure
+Finally, we can now run the hybrid_codedstructure() function to generate the mesh of our hybrid structure.
+
        hybrid_structure = hybrid_codedstructure(template, pitch, [one_voxel, two_voxel, three_voxel],
            [capmesh, capmesh, default_caps])
        hybrid_structure.save('hybrid_structure_test.stl')
