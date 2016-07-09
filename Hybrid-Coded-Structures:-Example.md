@@ -30,7 +30,8 @@ You will need to create your own function to generate the template for your stru
         return template
 
 In the main code: 
-   template = create_test_template()
+
+    template = create_test_template()
 
 
 ### Generating Voxel Types
@@ -48,6 +49,76 @@ CuboctSTL can generate cuboct voxels with a given strut_width, chamfer_factor, a
     three_voxel = half_voxel(strut_width, chamfer_factor, pitch)
 
 ### Capping
+Closing the hybrid lattice geometry is likely the most complicated process of generating the hybrid lattice structure stl. The code must detect what voxels are on the 'edge' or 'surface' of the lattice structure and then apply the appropriate mesh to close the geometry. This is complicated by the fact that the 'capping' procedure may be different for each voxel type (for instance, the half-voxel geometry is already 'closed' on its top face. Thus, even if it is on the top edge of the structure, a 'cap' mesh should not be applied). Additionally, each voxel may have a different 'cap' geometry. **Because of this, hybrid_codedstructure() allows for the explicit definition of capping procedures for each voxel type in a hybrid structure. **
+
+The parameter that controls the capping is voxel_cap_goes. There are two ways to use it: 
+1. If all voxels have the same cap geometry, and that cap geometry applies to all sides of the voxel (top, bottom, left, right, front, back), then only a single mesh object needs to be entered. 
+> Tip: Always enter the mesh object geometry for the BOTTOM cap. 
+2. If the voxels don't have the same cap geometry, you must enter a list of cap geometries. If a voxel has different cap geometries for different sides, enter a (sub) list of the mesh geometry for each side the voxel of the form [top_cap, bottom_cap, right_cap, left_cap, back_cap, front_cap]. An entry of 0 in this list will result in no capping geometry being applied to that side of that type of voxel. 
+
+Example code: 
+    # Make a cuboct cap (bottom cap) 
+    capmesh = cap_cuboct(strut_width, chamfer_factor)
+
+    # make all side caps that we will use in defining capping for half-voxel
+    cap_geo_top = mesh.Mesh(capmesh.data.copy())
+    cap_geo_top.rotate([1, 0, 0], math.radians(180))  # rotate so normal vectors correct
+    cap_geo_bottom = mesh.Mesh(capmesh.data.copy())
+    cap_geo_right = mesh.Mesh(capmesh.data.copy())
+    cap_geo_right.rotate([0, 1, 0], math.radians(90))
+    cap_geo_left = mesh.Mesh(capmesh.data.copy())
+    cap_geo_left.rotate([0, 1, 0], math.radians(270))
+    cap_geo_back = mesh.Mesh(capmesh.data.copy())
+    cap_geo_back.rotate([1, 0, 0], math.radians(270))
+    cap_geo_front = mesh.Mesh(capmesh.data.copy())
+    cap_geo_front.rotate([1, 0, 0], math.radians(90))
+
+    # this definition of capping procedure will not cap the top of the voxel 
+    default_caps = [0, cap_geo_bottom, cap_geo_right, cap_geo_left, cap_geo_back, cap_geo_front]
+
+### Generating the Final STL
+Finally, we can now run the hybrid_codedstructure() function to generate the mesh of our hybrid structure
+    hybrid_structure = hybrid_codedstructure(template, pitch, [one_voxel, two_voxel, three_voxel],
+        [capmesh, capmesh, default_caps])
+    hybrid_structure.save('hybrid_structure_test.stl')
+    preview_mesh(hybrid_structure)
+
+Notice that the order of the voxel types and their capping geometries must agree. Preview will allow you to view your structure, and the save function will save the stl in the current directory. 
+
+### Full Example Code
+
+    pitch = 30
+    strut_width = 2
+    chamfer_factor = 2.75
+
+    template = create_test_template()
+
+    one_voxel = voxel(strut_width, chamfer_factor, pitch)
+    two_voxel = hybrid_voxel(strut_width*0.5, chamfer_factor, pitch, strut_width)
+    three_voxel = half_voxel(strut_width, chamfer_factor, pitch)
+
+    capmesh = cap_cuboct(strut_width, chamfer_factor)
+
+    # make the default capping geometry
+    cap_geo_top = mesh.Mesh(capmesh.data.copy())
+    cap_geo_top.rotate([1, 0, 0], math.radians(180))  # rotate so normal vectors correct
+    cap_geo_bottom = mesh.Mesh(capmesh.data.copy())
+    cap_geo_right = mesh.Mesh(capmesh.data.copy())
+    cap_geo_right.rotate([0, 1, 0], math.radians(90))
+    cap_geo_left = mesh.Mesh(capmesh.data.copy())
+    cap_geo_left.rotate([0, 1, 0], math.radians(270))
+    cap_geo_back = mesh.Mesh(capmesh.data.copy())
+    cap_geo_back.rotate([1, 0, 0], math.radians(270))
+    cap_geo_front = mesh.Mesh(capmesh.data.copy())
+    cap_geo_front.rotate([1, 0, 0], math.radians(90))
+
+    default_caps = [0, cap_geo_bottom, cap_geo_right, cap_geo_left, cap_geo_back, cap_geo_front]
+
+    hybrid_structure = hybrid_codedstructure(template, pitch, [one_voxel, two_voxel, three_voxel],
+        [capmesh, capmesh, default_caps])
+    hybrid_structure.save('hybrid_structure_test.stl')
+    preview_mesh(hybrid_structure)
+
 
 
 
