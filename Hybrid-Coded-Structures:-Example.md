@@ -13,7 +13,7 @@ There are 4 general steps to using this code:
 
 ### The Template
 This function, as well as others in CuboctSTL, rely on a template to encode a lattice structure in space. **A template is a three-dimensional numpy array with integer codes for locations of voxels**. An entry of a 0 indicates no voxel placement, and integers starting at 1 indicate placement of different voxels types at an indicated x, y, and z location in rasterized 3d space.  
->Tip: The template must contain integer values, and the voxels must be coded starting at 1 (for example, if you have two different types of voxels, they must be coded "1" and "2" respectively in the template. They cannot be coded "2" and "3" or other values because of how the current connectivity checking code operates). It must be a numpy array.<
+>Tip: The template must contain integer values, and the voxels must be coded starting at 1 (for example, if you have two different types of voxels, they must be coded "1" and "2" respectively in the template. They cannot be coded "2" and "3" or other values because of how the current connectivity checking code operates). It must be a numpy array.
 
 You will need to create your own function to generate the template for your structure. Below is an example:
  
@@ -48,7 +48,8 @@ CuboctSTL can generate cuboct voxels with a given strut_width, chamfer_factor, a
     three_voxel = half_voxel(strut_width, chamfer_factor, pitch)
 
 ### Capping
-Closing the hybrid lattice geometry is likely the most complicated process of generating the hybrid lattice structure stl. The code must detect what voxels are on the 'edge' or 'surface' of the lattice structure and then apply the appropriate mesh to close the geometry. This is complicated by the fact that the 'capping' procedure may be different for each voxel type (for instance, the half-voxel geometry is already 'closed' on its top face. Thus, even if it is on the top edge of the structure, a 'cap' mesh should not be applied). Additionally, each voxel may have a different 'cap' geometry. **Because of this, hybrid_codedstructure() allows for the explicit definition of capping procedures for each voxel type in a hybrid structure. **
+Closing the hybrid lattice geometry is likely the most complicated process of generating the hybrid lattice structure stl. The code must detect what voxels are on the 'edge' or 'surface' of the lattice structure and then apply the appropriate mesh to close the geometry. This is complicated by the fact that the 'capping' procedure may be different for each voxel type (for instance, the half-voxel geometry is already 'closed' on its top face. Thus, even if it is on the top edge of the structure, a 'cap' mesh should not be applied). Additionally, each voxel may have a different 'cap' geometry. 
+**Because of this, hybrid_codedstructure() allows for the explicit definition of capping procedures for each voxel type in a hybrid structure. **
 
 The parameter that controls the capping is voxel_cap_goes. There are two ways to use it: 
 
@@ -59,6 +60,7 @@ The parameter that controls the capping is voxel_cap_goes. There are two ways to
 > Tip: If entering only one geometry, always enter the mesh object geometry for the BOTTOM cap.
 
 > Tip: If entering only one geometry, always enter the mesh object geometry for the BOTTOM cap.
+
 > Tip: Be aware that the code will ONLY cap a voxel side if it detects that no other voxel is adjacent. This could potentially create problems if you have a closed-voxel geometry on the interior of a structure, next to another voxel that would normally need capping (if it were on an edge). 
 
 Example code: 
