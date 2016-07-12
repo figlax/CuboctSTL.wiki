@@ -48,7 +48,8 @@ CuboctSTL can generate cuboct voxels with a given strut_width, chamfer_factor, a
     three_voxel = half_voxel(strut_width, chamfer_factor, pitch)
 
 ### Capping
-Closing the hybrid lattice geometry is likely the most complicated process of generating the hybrid lattice structure stl. The code must detect what voxels are on the 'edge' or 'surface' of the lattice structure and then apply the appropriate mesh to close the geometry. This is complicated by the fact that the 'capping' procedure may be different for each voxel type (for instance, the half-voxel geometry is already 'closed' on its top face. Thus, even if it is on the top edge of the structure, a 'cap' mesh should not be applied). Additionally, each voxel may have a different 'cap' geometry. 
+Closing the hybrid lattice geometry is likely the most complicated process of generating the hybrid lattice structure stl. The code must detect what voxels are on the 'edge' or 'surface' of the lattice structure and then apply the appropriate mesh to close the geometry. This is complicated by the fact that the 'capping' procedure may be different for each voxel type (for instance, the half-voxel geometry is already 'closed' on its top face. Thus, even if it is on the top edge of the structure, a 'cap' mesh should not be applied). Additionally, each voxel may have a different 'cap' geometry.
+ 
 **Because of this, hybrid_codedstructure() allows for the explicit definition of capping procedures for each voxel type in a hybrid structure. **
 
 The parameter that controls the capping is voxel_cap_goes. There are two ways to use it: 
