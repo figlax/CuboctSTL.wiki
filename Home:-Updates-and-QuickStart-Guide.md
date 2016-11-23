@@ -47,6 +47,7 @@ The code allows you to generate stl meshes for cuboct lattices. Most functions g
     
         template = create_test_template()
         capmesh = cap(strut_width, chamfer_factor)
+        one_voxel = voxel(strut_width, chamfer_factor, pitch)
         structure = lattice_codedstructure(one_voxel, capmesh, pitch, template)
         structure.save('coded_structure_test.stl')
 
