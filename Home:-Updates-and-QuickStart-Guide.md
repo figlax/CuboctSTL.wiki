@@ -6,7 +6,7 @@ Please see the QuickStart guide. Additional documentation to come.
 
 ---
 #QuickStart Guide
-
+![](https://github.com/figlax/CuboctSTL/blob/master/images/cuboct.png)
 The following guide describes how to quickly get started with the CuboctSTL code. It assumes that you are able to download and run the latest CuboctSTL code. The additional packages you will need are numpystl, matplotlib, mpl_toolkits, numpy, and math. 
 
 This code utilizes the numpySTL mesh object data structure. http://numpy-stl.readthedocs.io/en/latest/
